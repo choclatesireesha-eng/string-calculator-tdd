@@ -28,6 +28,12 @@ public class StringCalculatorTest {
         assertEquals(15, calculator.add("5,5,5"));
     }
 
+    @Test
+    void testNewLineAsDelimiter() {
+        StringCalculator calculator = new StringCalculator();
+        assertEquals(6, calculator.add("1\n2,3"));   // 1 + 2 + 3 = 6
+        assertEquals(10, calculator.add("1\n2\n3,4")); // 1 + 2 + 3 + 4 = 10
+    }
 
 
 }
