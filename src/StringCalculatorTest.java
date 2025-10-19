@@ -43,5 +43,22 @@ public class StringCalculatorTest {
     }
 
 
+    @Test
+    void testNegativeNumbersThrowException() {
+        StringCalculator calculator = new StringCalculator();
+
+        Exception exception1 = assertThrows(IllegalArgumentException.class, () -> {
+            calculator.add("-1,2");
+        });
+        assertEquals("negative numbers not allowed: -1", exception1.getMessage());
+
+        Exception exception2 = assertThrows(IllegalArgumentException.class, () -> {
+            calculator.add("2,-3,-5");
+        });
+        assertEquals("negative numbers not allowed: -3,-5", exception2.getMessage());
+    }
+
+
+
 
 }
