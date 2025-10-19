@@ -15,6 +15,12 @@ public class StringCalculatorTest {
         assertEquals(1, calculator.add("1"));
         assertEquals(5, calculator.add("5"));
     }
+    @Test
+    void testTwoNumbersCommaSeparated() {
+        StringCalculator calculator = new StringCalculator();
+        assertEquals(3, calculator.add("1,2"));
+        assertEquals(6, calculator.add("1,5"));
+    }
 
 
 }
