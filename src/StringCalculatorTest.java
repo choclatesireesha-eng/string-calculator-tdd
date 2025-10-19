@@ -21,6 +21,13 @@ public class StringCalculatorTest {
         assertEquals(3, calculator.add("1,2"));
         assertEquals(6, calculator.add("1,5"));
     }
+    @Test
+    void testMultipleNumbers() {
+        StringCalculator calculator = new StringCalculator();
+        assertEquals(10, calculator.add("1,2,3,4"));
+        assertEquals(15, calculator.add("5,5,5"));
+    }
+
 
 
 }
