@@ -58,6 +58,14 @@ public class StringCalculatorTest {
         assertEquals("negative numbers not allowed: -3,-5", exception2.getMessage());
     }
 
+    @Test
+    void testIgnoreNumbersGreaterThan1000() {
+        StringCalculator calculator = new StringCalculator();
+
+        assertEquals(2, calculator.add("2,1001"));      // 1001 ignored
+        assertEquals(1002, calculator.add("2,1000"));   // 1000 included
+        assertEquals(6, calculator.add("1,2,1001,3"));  // 1001 ignored
+    }
 
 
 

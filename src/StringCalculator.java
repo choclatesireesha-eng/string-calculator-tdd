@@ -27,10 +27,11 @@ public class StringCalculator {
             int num = Integer.parseInt(n);
             if (num < 0) {
                 negatives.add(num);
-            } else {
+            } else if (num <= 1000) {  // ignore numbers > 1000
                 sum += num;
             }
         }
+
 
         if (!negatives.isEmpty()) {
             throw new IllegalArgumentException("negative numbers not allowed: " + negatives.toString().replaceAll("[\\[\\] ]", ""));
