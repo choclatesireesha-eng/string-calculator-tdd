@@ -34,6 +34,14 @@ public class StringCalculatorTest {
         assertEquals(6, calculator.add("1\n2,3"));   // 1 + 2 + 3 = 6
         assertEquals(10, calculator.add("1\n2\n3,4")); // 1 + 2 + 3 + 4 = 10
     }
+    @Test
+    void testCustomDelimiter() {
+        StringCalculator calculator = new StringCalculator();
+        assertEquals(3, calculator.add("//;\n1;2"));   // delimiter ;
+        assertEquals(6, calculator.add("//|\n1|2|3"));  // delimiter |
+        assertEquals(10, calculator.add("//#\n2#3#5")); // delimiter #
+    }
+
 
 
 }
